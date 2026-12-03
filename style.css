@@ -81,3 +81,38 @@ footer p { margin:0; }
 /* NProgress bar color  */
 #nprogress .bar { background:var(--acc); height:3px; }
 #nprogress .peg { box-shadow:0 0 10px var(--acc), 0 0 5px var(--acc); }
+
+/* ---- v2 additions: status board, project cards, meter, motto ---- */
+.skip { position:absolute; left:-999px; top:8px; z-index:10; padding:4px 10px; background:var(--acc); color:#000; }
+.skip:focus { left:8px; }
+.sub.dim { color:var(--dim); }
+
+.status { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+          gap:10px; margin:0 0 20px; }
+.status > div { background:var(--card); border:1px solid var(--line); border-left:3px solid var(--acc);
+                border-radius:8px; padding:10px 14px; }
+.status dt { font-size:.75rem; letter-spacing:2px; color:var(--dim); }
+.status dd { margin:2px 0 0; color:var(--hi); font-size:.9em; line-height:1.5; }
+
+.proj { padding:16px 0 4px; border-top:1px dashed var(--line); }
+.proj:first-of-type { border-top:0; padding-top:0; }
+.proj header { margin-bottom:8px; }
+.proj-name { margin:0 !important; font-size:1rem !important; letter-spacing:1px !important; color:var(--hi) !important; }
+.proj-name a { color:var(--hi); }
+.proj-tag { margin:2px 0 0 !important; color:var(--dim); font-size:.85em; }
+
+.meter { display:flex; align-items:center; gap:12px; margin:6px 0 16px; font-size:.85em; max-width:76ch; }
+.meter-label { color:var(--dim); white-space:nowrap; }
+.meter-bar { flex:1; height:8px; background:var(--line); border-radius:999px; overflow:hidden; }
+.meter-bar span { display:block; height:100%; background:var(--acc); }
+.meter-num { color:var(--acc); }
+
+code { font-family:inherit; font-size:.92em; padding:0 4px; border:1px solid var(--line); border-radius:4px; }
+
+.motto { margin:20px 0 0; padding:10px 0 10px 16px; border-left:3px solid var(--warn);
+         color:var(--hi); font-weight:600; letter-spacing:.5px; }
+.more { margin:12px 0 0; }
+
+.fkeys a.on { color:var(--acc); }
+@media (max-width:700px) { .meter-label { display:none; } }
+@media (max-width:700px) { .fkeys { flex-wrap:nowrap; overflow-x:auto; white-space:nowrap; scrollbar-width:none; } }

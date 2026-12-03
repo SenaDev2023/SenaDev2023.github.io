@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Chris Sena: C++ Systems Developer, Denver</title>
-  <meta name="description" content="Chris Sena: C++ systems and web developer in Denver. USMC/USAF veteran, OpenDDS contributor.">
+  <meta name="description" content="Chris Sena: C++ systems developer in Denver. OpenDDS and LibreOffice contributor, full stack at hubley, USMC/USAF veteran.">
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nprogress@0.2.0/nprogress.css">
   <link rel="stylesheet" href="style.css">
@@ -12,13 +12,26 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ctext x='3' y='23' font-family='monospace' font-size='18' font-weight='bold' fill='%2333ff66'%3E%3E_%3C/text%3E%3C/svg%3E">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Chris Sena: C++ Systems Developer, Denver">
-  <meta property="og:description" content="C++ systems · OpenDDS · Denver. USMC/USAF veteran, OpenDDS contributor.">
+  <meta property="og:description" content="C++ systems · OpenDDS & LibreOffice contributor · Full stack at hubley · USMC/USAF veteran.">
   <meta property="og:url" content="https://senadev2023.github.io/">
   <meta property="og:image" content="https://senadev2023.github.io/og.png">
   <meta name="twitter:card" content="summary_large_image">
+  <!-- Structured data: helps search engines tie this page to your GitHub and LinkedIn -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Chris Sena",
+    "jobTitle": "C++ Systems Developer",
+    "url": "https://senadev2023.github.io/",
+    "address": { "@type": "PostalAddress", "addressLocality": "Denver", "addressRegion": "CO" },
+    "sameAs": ["https://github.com/SenaDev2023", "https://www.linkedin.com/in/netsena"]
+  }
+  </script>
 </head>
 <body>
   <div class="crt" aria-hidden="true"></div>
+  <a class="skip" href="#about">Skip to content</a>
 
   <header class="nav">
     <span class="prompt">chris@sena:~$ <span class="cmd">whoami</span><span class="cursor">&nbsp;</span></span>
@@ -30,15 +43,24 @@
       <img class="avatar" src="https://github.com/SenaDev2023.png?size=320" alt="Chris Sena" width="140" height="140">
       <div>
         <h1 class="name">CHRIS SENA</h1>
-        <p class="sub">C++ systems · OpenDDS · Denver</p>
-        <p class="sub">Aspiring embedded inventor</p>
+        <p class="sub">C++ systems · OpenDDS · LibreOffice · Denver</p>
+        <p class="sub dim">Full stack at hubley · USMC/USAF veteran · Building embedded hardware</p>
       </div>
     </div>
+
+    <!-- Status board: what a recruiter needs in five seconds -->
+    <dl class="status" aria-label="Current status">
+      <div><dt>NOW</dt><dd>OpenDDS: hardening the reliable multicast transport <span class="wip">[ACTIVE]</span></dd></div>
+      <div><dt>AT WORK</dt><dd>Full stack, hubley (SPFx · React · TypeScript)</dd></div>
+      <div><dt>BUILDING</dt><dd>Homeward Beacon, a stolen-bike tracker <span class="wip">[DESIGN]</span></dd></div>
+      <div><dt>SHIPPED</dt><dd>LibreOffice VCL fix in 26.8.0 <span class="ok">[FIXED]</span></dd></div>
+    </dl>
 
     <!-- PF1 -->
     <section id="about" class="panel prose">
       <h2><span class="pf">PF1</span>ABOUT ME</h2>
       <p>I build software at two layers: C++ middleware underneath, web apps on top. Both come down to the same habit: find where data crosses a boundary and make sure it can't break what's on the other side.</p>
+      <p>I came to code the long way: Marine radio chief, Air Force security forces, water utility crews, a mainframe console, then data pipelines and SharePoint products. The thread through all of it is the same job: keep the message getting through when conditions are bad.</p>
 
       <div class="tracks">
       <div>
@@ -46,6 +68,7 @@
       <ul class="log">
         <li><b>Middleware</b>: hardening deserialization in OpenDDS, the pub/sub layer real-time systems use to talk to each other. Started in the discovery server, now moving down to the transport layer, where packets come straight off the network. Input validation so bad data can't crash the process.</li>
         <li><b>Graphics</b>: fixed a VCL rendering bug in LibreOffice (shipped in 26.8.0).</li>
+        <li><b>Embedded</b>: designing the Homeward Beacon on Nordic nRF silicon with Zephyr. Firmware in C.</li>
       </ul>
       </div>
       <div>
@@ -60,12 +83,87 @@
       </div>
 
       <p>First production terminal: an IBM z/OS mainframe at a water utility.</p>
-      <p>Field notes: <a href="https://github.com/SenaDev2023/open-source-fixes">open-source-fixes</a></p>
+      <blockquote class="motto">I didn't come home from the war to play it safe.</blockquote>
     </section>
 
     <!-- PF2 -->
+    <section id="code" class="panel prose">
+      <h2><span class="pf">PF2</span>OPEN SOURCE</h2>
+
+      <article class="proj">
+        <header>
+          <h3 class="proj-name"><a href="https://github.com/OpenDDS/OpenDDS">OpenDDS</a> <span class="wip">[ACTIVE]</span></h3>
+          <p class="proj-tag">DDS pub/sub middleware · C++ · <a href="https://github.com/OpenDDS/OpenDDS/issues/5232">#5232</a></p>
+        </header>
+        <p><b>Problem:</b> the InfoRepo discovery server read fields out of network messages without checking whether the read worked. A short or malformed message could leave half-filled data behind and keep going.</p>
+        <p><b>Fix:</b> audited every read in the file, then changed each one to check the result, log a warning, and bail out before touching shared state.</p>
+        <div class="meter" role="img" aria-label="18 of 18 sites fixed in UpdateManager">
+          <span class="meter-label">UpdateManager.cpp</span>
+          <span class="meter-bar"><span style="width:100%"></span></span>
+          <span class="meter-num">18/18</span>
+        </div>
+        <ul class="log">
+          <li><a href="https://github.com/OpenDDS/OpenDDS/pull/5275">#5275</a>: first 4 sites. <span class="ok">[MERGED]</span></li>
+          <li><a href="https://github.com/OpenDDS/OpenDDS/pull/5339">#5339</a>: 6 push-before-validate sites in <code>Manager::pushImage</code>. Ships in 3.35.0. <span class="ok">[MERGED]</span></li>
+          <li><a href="https://github.com/OpenDDS/OpenDDS/pull/5351">#5351</a>: final 8 sites in <code>Manager::add(DActor)</code>, log levels aligned to the dev guide after maintainer review. <span class="ok">[APPROVED]</span></li>
+          <li><b>Next</b>: the reliable multicast transport, where a NAK-based repair protocol runs on top of UDP. 14 unchecked reads mapped across the NAK/NAKACK and SYN handshake handlers. <span class="wip">[ACTIVE]</span></li>
+        </ul>
+      </article>
+
+      <article class="proj">
+        <header>
+          <h3 class="proj-name"><a href="https://www.libreoffice.org/">LibreOffice</a> <span class="ok">[FIXED]</span></h3>
+          <p class="proj-tag">Office suite · C++ · VCL graphics layer</p>
+        </header>
+        <p><a href="https://bugs.documentfoundation.org/show_bug.cgi?id=98856">tdf#98856</a>: a rendering bug in VCL, the toolkit that draws LibreOffice's UI. Reviewed and merged through <a href="https://gerrit.libreoffice.org/c/core/+/201201">Gerrit</a>. Shipped in 26.8.0.</p>
+        <p>Wrote up what I learned as a field guide for C++ developers new to the codebase.</p>
+      </article>
+
+      <p>Field notes, references and guides: <a href="https://github.com/SenaDev2023/open-source-fixes">open-source-fixes</a></p>
+
+      <h3>STACK</h3>
+      <dl class="kv stack">
+        <dt>LANG</dt> <dd class="chips"><span>C++17</span><span>C</span><span>C#</span><span>TypeScript</span><span>Python</span><span>PowerShell</span><span>SQL</span></dd>
+        <dt>SYS</dt>  <dd class="chips"><span>Linux / Ubuntu</span><span>GCC / Clang</span><span>MSVC</span><span>CMake</span><span>MSBuild</span><span>ThreadSanitizer</span><span>gdb</span><span>git / Gerrit</span></dd>
+        <dt>MIDDLE</dt> <dd class="chips"><span>OpenDDS</span><span>ACE / TAO</span><span>CDR serialization</span></dd>
+        <dt>EMBED</dt> <dd class="chips"><span>Zephyr</span><span>nRF Connect SDK</span><span>BLE</span><span>LTE-M</span></dd>
+        <dt>DB</dt>   <dd class="chips"><span>SQL Server</span><span>Oracle</span></dd>
+        <dt>WEB</dt>  <dd class="chips"><span>SPFx / SharePoint</span><span>React</span><span>Power Platform</span></dd>
+      </dl>
+    </section>
+
+    <!-- PF3 -->
+    <section id="build" class="panel prose">
+      <h2><span class="pf">PF3</span>BUILDING</h2>
+
+      <article class="proj">
+        <header>
+          <h3 class="proj-name">Homeward Beacon <span class="wip">[DESIGN]</span></h3>
+          <p class="proj-tag">Stolen-bike tracker · regular bikes first · open hardware</p>
+        </header>
+        <p><b>Problem:</b> stolen bikes get resold fast, and the trackers on the market are built for expensive e-bikes. Ordinary commuter bikes, the ones people can least afford to lose, go unprotected.</p>
+        <p><b>Approach:</b> a small hidden beacon that reports over BLE and LTE-M, designed so a thief can't easily find it, spoof it, or replay its signal.</p>
+        <ul class="log">
+          <li><b>Shop receiver network</b>: bike shops act as listening posts that pick up nearby beacons.</li>
+          <li><b>Walking vs. riding</b>: motion detection tells a bike being walked off from one being ridden away.</li>
+          <li><b>Rotating IDs + signed location log</b>: HMAC-based IDs so the beacon can't be tracked by strangers, and a signed log that holds up as evidence.</li>
+          <li><b>Digital proof of ownership</b>: ties the beacon to the owner, not just the serial number.</li>
+        </ul>
+        <p>Started at the donation intake desk: a serial check for stolen bikes, pitched to Second Chance Bike Shop.</p>
+      </article>
+
+      <article class="proj">
+        <header>
+          <h3 class="proj-name">Northmark Electronics Foundations <span class="wip">[IN PROGRESS]</span></h3>
+          <p class="proj-tag">Self-built electronics curriculum · workbench + 6 blocks</p>
+        </header>
+        <p>A self-directed electronics course, modeled on a technical-college program, to get from schematic to working board before the Beacon hardware arrives.</p>
+      </article>
+    </section>
+
+    <!-- PF4 -->
     <section id="service" class="panel">
-      <h2><span class="pf">PF2</span>SERVICE RECORD</h2>
+      <h2><span class="pf">PF4</span>SERVICE RECORD</h2>
       <ul class="log">
         <li><b>USMC 2004–2010</b>: Radio Chief, artillery.</li>
         <li><b>Iraq 2005</b>: Fallujah, attached to RCT-2. Volunteered for a general officer's personal security detail.</li>
@@ -77,26 +175,9 @@
       </ul>
     </section>
 
-    <!-- PF3 -->
-    <section id="code" class="panel prose">
-      <h2><span class="pf">PF3</span>OPEN SOURCE</h2>
-      <ul class="log">
-        <li><b><a href="https://github.com/OpenDDS/OpenDDS">OpenDDS</a></b>: DDS pub/sub middleware. Hardening unchecked CDR deserialization in the InfoRepo discovery server (<a href="https://github.com/OpenDDS/OpenDDS/issues/5232">#5232</a>): 18 sites audited. <a href="https://github.com/OpenDDS/OpenDDS/pull/5275">#5275</a> merged, <a href="https://github.com/OpenDDS/OpenDDS/pull/5339">#5339</a> merged (ships in 3.35.0), <a href="https://github.com/OpenDDS/OpenDDS/pull/5351">#5351</a> approved, closing out the file (18/18 sites). Next: the reliable multicast transport, where a NAK-based repair protocol runs on top of UDP. 14 unchecked reads mapped across the NAK/NAKACK and SYN handshake handlers. <span class="wip">[ACTIVE]</span></li>
-        <li><b><a href="https://www.libreoffice.org/">LibreOffice</a></b>: <a href="https://bugs.documentfoundation.org/show_bug.cgi?id=98856">tdf#98856</a>, VCL graphics layer, via <a href="https://gerrit.libreoffice.org/c/core/+/201201">Gerrit</a>. Shipped in 26.8.0. <span class="ok">[FIXED]</span></li>
-      </ul>
-
-      <h3>STACK</h3>
-      <dl class="kv stack">
-        <dt>LANG</dt> <dd class="chips"><span>C++17</span><span>C</span><span>C#</span><span>TypeScript</span><span>Python</span><span>PowerShell</span><span>SQL</span></dd>
-        <dt>SYS</dt>  <dd class="chips"><span>Linux / Ubuntu</span><span>GCC / Clang</span><span>CMake</span><span>MSVC</span><span>ThreadSanitizer</span><span>gdb</span><span>git / Gerrit</span></dd>
-        <dt>DB</dt>   <dd class="chips"><span>SQL Server</span><span>Oracle</span></dd>
-        <dt>WEB</dt>  <dd class="chips"><span>SPFx / SharePoint</span><span>React</span></dd>
-      </dl>
-    </section>
-
-    <!-- PF4 -->
+    <!-- PF5 -->
     <section id="path" class="panel">
-      <h2><span class="pf">PF4</span>PATH</h2>
+      <h2><span class="pf">PF5</span>PATH</h2>
       <table>
         <tbody>
           <tr><td>2004–10</td><td>USMC Radio Chief</td></tr>
@@ -107,17 +188,28 @@
           <tr><td>2019–21</td><td>Baton Rouge Water: SCADA operator, IBM z/OS mainframe, COBOL</td></tr>
           <tr><td>2021–25</td><td>Sparkhound: built a PowerShell data pipeline for Alabama Medicaid (deploys went from hours to minutes); SQL Server data migration for Retirement Systems of Alabama</td></tr>
           <tr><td>2025–</td><td>hubley: SPFx, SharePoint, TypeScript; accessibility remediation for the hubley Shared Library</td></tr>
-          <tr><td>2026–</td><td>OpenDDS contributor</td></tr>
-        </tbody>
+          <tr><td>2026–</td><td>OpenDDS contributor · LibreOffice fix shipped in 26.8.0</td></tr>        </tbody>
       </table>
     </section>
 
-    <!-- PF5 -->
+    <!-- PF6 -->
+    <section id="writing" class="panel">
+      <h2><span class="pf">PF6</span>WRITING</h2>
+      <ul class="log">
+        <li><b>A month in OpenDDS</b>: what it's like to land in a large C++ middleware codebase.</li>
+        <li><b>Fixing a LibreOffice bug</b>: from bug report to merged patch through Gerrit.</li>
+        <li><b>From the military to software engineering</b>: the long way in.</li>
+      </ul>
+      <p class="more">All posts: <a href="https://senafamilyfoundation.wordpress.com/">blog</a></p>
+    </section>
+
+    <!-- PF7 -->
     <section id="offduty" class="panel">
-      <h2><span class="pf">PF5</span>OFF DUTY</h2>
+      <h2><span class="pf">PF7</span>OFF DUTY</h2>
       <ul class="log">
         <li><b>ACCU</b>: member, Association of C and C++ Users.</li>
         <li><b>Second Chance Bike Shop</b>: volunteer mechanic; inventory system and storage.</li>
+        <li><b>Habitat for Humanity</b>: volunteer.</li>
         <li><b>Cub Scouts Pack 127</b>: volunteer.</li>
       </ul>
     </section>
@@ -129,16 +221,19 @@
     <div><h4>LINKS</h4><p class="links">
       <a href="https://github.com/SenaDev2023">GitHub</a>
       <a href="https://www.linkedin.com/in/netsena">LinkedIn</a>
+      <a href="https://senafamilyfoundation.wordpress.com/">Blog</a>
     </p></div>
   </footer>
 
   <nav class="fkeys" aria-label="Sections">
     <a href="#about">PF1=ABOUT</a>
-    <a href="#service">PF2=SERVICE</a>
-    <a href="#code">PF3=CODE</a>
-    <a href="#path">PF4=PATH</a>
-    <a href="#offduty">PF5=OFF-DUTY</a>
-    <span class="hint">KEYS 1–5</span>
+    <a href="#code">PF2=CODE</a>
+    <a href="#build">PF3=BUILD</a>
+    <a href="#service">PF4=SERVICE</a>
+    <a href="#path">PF5=PATH</a>
+    <a href="#writing">PF6=WRITING</a>
+    <a href="#offduty">PF7=OFF-DUTY</a>
+    <span class="hint">KEYS 1–7</span>
   </nav>
 
   <script src="https://cdn.jsdelivr.net/npm/nprogress@0.2.0/nprogress.js"></script>
@@ -169,14 +264,23 @@
     };
     tick(); setInterval(tick, 1000);
 
-    // Keys 1-5 jump to sections
-    const map = { '1': 'about', '2': 'service', '3': 'code', '4': 'path', '5': 'offduty' };
+    // Keys 1-7 jump to sections (ignored while typing in a field)
+    const map = { '1':'about', '2':'code', '3':'build', '4':'service', '5':'path', '6':'writing', '7':'offduty' };
     document.addEventListener('keydown', e => {
-      const id = map[e.key];
-      const el = id && document.getElementById(id);
-      if (el && !el.hidden && el.offsetParent !== null) el
-        .scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+      if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+      const el = document.getElementById(map[e.key] ?? '');
+      if (el && el.offsetParent !== null) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
     });
+
+    // Highlight the PF key for the section on screen
+    const links = [...document.querySelectorAll('.fkeys a')];
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting)
+          links.forEach(a => a.classList.toggle('on', a.hash === '#' + en.target.id));
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    document.querySelectorAll('main section[id]').forEach(s => io.observe(s));
   </script>
 
 </body>
